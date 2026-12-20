@@ -4,49 +4,48 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#ifndef USDRENDER_GENERATED_VAR_H
-#define USDRENDER_GENERATED_VAR_H
+#ifndef USDRENDER_GENERATED_PRODUCT_H
+#define USDRENDER_GENERATED_PRODUCT_H
 
-/// \file usdRender/var.h
+/// \file usdRender/product.h
 
-#include "pxr/pxr.h"
-#include "pxr/usd/usdRender/api.h"
-#include "pxr/usd/usd/typed.h"
-#include "pxr/usd/usd/prim.h"
-#include "pxr/usd/usd/stage.h"
-#include "pxr/usd/usdRender/tokens.h"
+#include <pxr/usdRender/pxr.h>
+#include <pxr/usdRender/api.h>
+#include <pxr/usdRender/settingsBase.h>
+#include <pxr/usd/prim.h>
+#include <pxr/usd/stage.h>
+#include <pxr/usdRender/tokens.h>
 
-#include "pxr/base/vt/value.h"
+#include <pxr/vt/value.h>
 
-#include "pxr/base/gf/vec3d.h"
-#include "pxr/base/gf/vec3f.h"
-#include "pxr/base/gf/matrix4d.h"
+#include <pxr/gf/vec3d.h>
+#include <pxr/gf/vec3f.h>
+#include <pxr/gf/matrix4d.h>
 
-#include "pxr/base/tf/token.h"
-#include "pxr/base/tf/type.h"
+#include <pxr/tf/token.h>
+#include <pxr/tf/type.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDRENDER_NAMESPACE_OPEN_SCOPE
 
 class SdfAssetPath;
 
 // -------------------------------------------------------------------------- //
-// RENDERVAR                                                                  //
+// RENDERPRODUCT                                                              //
 // -------------------------------------------------------------------------- //
 
-/// \class UsdRenderVar
+/// \class UsdRenderProduct
 ///
-/// A UsdRenderVar describes a custom data variable for
-/// a render to produce.  The prim describes the source of the data, which
-/// can be a shader output or an LPE (Light Path Expression), and also
-/// allows encoding of (generally renderer-specific) parameters that
-/// configure the renderer for computing the variable.
+/// A UsdRenderProduct describes an image or other
+/// file-like artifact produced by a render. A RenderProduct
+/// combines one or more RenderVars into a file or interactive
+/// buffer.  It also provides all the controls established in
+/// UsdRenderSettingsBase as optional overrides to whatever the
+/// owning UsdRenderSettings prim dictates.
 /// 
-/// \note The name of the RenderVar prim drives the name of the data 
-/// variable that the renderer will produce.
-/// 
-/// \note In the future, UsdRender may standardize RenderVar representation
-/// for well-known variables under the sourceType `intrinsic`,
-/// such as _r_, _g_, _b_, _a_, _z_, or _id_.
+/// Specific renderers may support additional settings, such
+/// as a way to configure compression settings, filetype metadata,
+/// and so forth.  Such settings can be encoded using
+/// renderer-specific API schemas applied to the product prim.
 /// 
 ///
 /// For any described attribute \em Fallback \em Value or \em Allowed \em Values below
@@ -54,7 +53,7 @@ class SdfAssetPath;
 /// So to set an attribute to the value "rightHanded", use UsdRenderTokens->rightHanded
 /// as the value.
 ///
-class UsdRenderVar : public UsdTyped
+class UsdRenderProduct : public UsdRenderSettingsBase
 {
 public:
     /// Compile time constant representing what kind of schema this class is.
@@ -62,26 +61,26 @@ public:
     /// \sa UsdSchemaKind
     static const UsdSchemaKind schemaKind = UsdSchemaKind::ConcreteTyped;
 
-    /// Construct a UsdRenderVar on UsdPrim \p prim .
-    /// Equivalent to UsdRenderVar::Get(prim.GetStage(), prim.GetPath())
+    /// Construct a UsdRenderProduct on UsdPrim \p prim .
+    /// Equivalent to UsdRenderProduct::Get(prim.GetStage(), prim.GetPath())
     /// for a \em valid \p prim, but will not immediately throw an error for
     /// an invalid \p prim
-    explicit UsdRenderVar(const UsdPrim& prim=UsdPrim())
-        : UsdTyped(prim)
+    explicit UsdRenderProduct(const UsdPrim& prim=UsdPrim())
+        : UsdRenderSettingsBase(prim)
     {
     }
 
-    /// Construct a UsdRenderVar on the prim held by \p schemaObj .
-    /// Should be preferred over UsdRenderVar(schemaObj.GetPrim()),
+    /// Construct a UsdRenderProduct on the prim held by \p schemaObj .
+    /// Should be preferred over UsdRenderProduct(schemaObj.GetPrim()),
     /// as it preserves SchemaBase state.
-    explicit UsdRenderVar(const UsdSchemaBase& schemaObj)
-        : UsdTyped(schemaObj)
+    explicit UsdRenderProduct(const UsdSchemaBase& schemaObj)
+        : UsdRenderSettingsBase(schemaObj)
     {
     }
 
     /// Destructor.
     USDRENDER_API
-    virtual ~UsdRenderVar();
+    virtual ~UsdRenderProduct();
 
     /// Return a vector of names of all pre-declared attributes for this schema
     /// class and all its ancestor classes.  Does not include attributes that
@@ -90,17 +89,17 @@ public:
     static const TfTokenVector &
     GetSchemaAttributeNames(bool includeInherited=true);
 
-    /// Return a UsdRenderVar holding the prim adhering to this
+    /// Return a UsdRenderProduct holding the prim adhering to this
     /// schema at \p path on \p stage.  If no prim exists at \p path on
     /// \p stage, or if the prim at that path does not adhere to this schema,
     /// return an invalid schema object.  This is shorthand for the following:
     ///
     /// \code
-    /// UsdRenderVar(stage->GetPrimAtPath(path));
+    /// UsdRenderProduct(stage->GetPrimAtPath(path));
     /// \endcode
     ///
     USDRENDER_API
-    static UsdRenderVar
+    static UsdRenderProduct
     Get(const UsdStagePtr &stage, const SdfPath &path);
 
     /// Attempt to ensure a \a UsdPrim adhering to this schema at \p path
@@ -126,7 +125,7 @@ public:
     /// the opinion at the current EditTarget.
     ///
     USDRENDER_API
-    static UsdRenderVar
+    static UsdRenderProduct
     Define(const UsdStagePtr &stage, const SdfPath &path);
 
 protected:
@@ -150,92 +149,80 @@ private:
 
 public:
     // --------------------------------------------------------------------- //
-    // DATATYPE 
+    // PRODUCTTYPE 
     // --------------------------------------------------------------------- //
-    /// The type of this channel, as a USD attribute type.
+    /// 
+    /// The type of output to produce. Allowed values are ones most 
+    /// renderers should be able to support.
+    /// Renderers that support custom output types are encouraged to supply an 
+    /// applied API schema that will add an `token myRenderContext:productType`
+    /// attribute (e.g. `token ri:productType`), which will override this
+    /// attribute's value for that renderer. 
+    /// 
+    /// - "raster": This is the default type and indicates a 2D raster image of
+    /// pixels.
+    /// - "deepRaster": Indicates a deep image that contains multiple samples
+    /// per pixel at varying depths.
     ///
     /// | ||
     /// | -- | -- |
-    /// | Declaration | `uniform token dataType = "color3f"` |
+    /// | Declaration | `uniform token productType = "raster"` |
     /// | C++ Type | TfToken |
     /// | \ref Usd_Datatypes "Usd Type" | SdfValueTypeNames->Token |
     /// | \ref SdfVariability "Variability" | SdfVariabilityUniform |
+    /// | \ref UsdRenderTokens "Allowed Values" | raster, deepRaster |
     USDRENDER_API
-    UsdAttribute GetDataTypeAttr() const;
+    UsdAttribute GetProductTypeAttr() const;
 
-    /// See GetDataTypeAttr(), and also 
+    /// See GetProductTypeAttr(), and also 
     /// \ref Usd_Create_Or_Get_Property for when to use Get vs Create.
     /// If specified, author \p defaultValue as the attribute's default,
     /// sparsely (when it makes sense to do so) if \p writeSparsely is \c true -
     /// the default for \p writeSparsely is \c false.
     USDRENDER_API
-    UsdAttribute CreateDataTypeAttr(VtValue const &defaultValue = VtValue(), bool writeSparsely=false) const;
+    UsdAttribute CreateProductTypeAttr(VtValue const &defaultValue = VtValue(), bool writeSparsely=false) const;
 
 public:
     // --------------------------------------------------------------------- //
-    // SOURCENAME 
+    // PRODUCTNAME 
     // --------------------------------------------------------------------- //
-    /// The renderer should look for an output of this name
-    /// as the computed value for the RenderVar.
+    /// Specifies the name that the output/display driver
+    /// should give the product.  This is provided as-authored to the
+    /// driver, whose responsibility it is to situate the product on a
+    /// filesystem or other storage, in the desired location.
     ///
     /// | ||
     /// | -- | -- |
-    /// | Declaration | `uniform string sourceName = ""` |
-    /// | C++ Type | std::string |
-    /// | \ref Usd_Datatypes "Usd Type" | SdfValueTypeNames->String |
-    /// | \ref SdfVariability "Variability" | SdfVariabilityUniform |
-    USDRENDER_API
-    UsdAttribute GetSourceNameAttr() const;
-
-    /// See GetSourceNameAttr(), and also 
-    /// \ref Usd_Create_Or_Get_Property for when to use Get vs Create.
-    /// If specified, author \p defaultValue as the attribute's default,
-    /// sparsely (when it makes sense to do so) if \p writeSparsely is \c true -
-    /// the default for \p writeSparsely is \c false.
-    USDRENDER_API
-    UsdAttribute CreateSourceNameAttr(VtValue const &defaultValue = VtValue(), bool writeSparsely=false) const;
-
-public:
-    // --------------------------------------------------------------------- //
-    // SOURCETYPE 
-    // --------------------------------------------------------------------- //
-    /// 
-    /// Indicates the type of the source.
-    /// 
-    /// - "raw": The name should be passed directly to the
-    /// renderer.  This is the default behavior.
-    /// - "primvar":  This source represents the name of a primvar.
-    /// Some renderers may use this to ensure that the primvar
-    /// is provided; other renderers may require that a suitable
-    /// material network be provided, in which case this is simply
-    /// an advisory setting.
-    /// - "lpe":  Specifies a Light Path Expression in the
-    /// [OSL Light Path Expressions language](https://github.com/imageworks/OpenShadingLanguage/wiki/OSL-Light-Path-Expressions) as the source for
-    /// this RenderVar.  Some renderers may use extensions to
-    /// that syntax, which will necessarily be non-portable.
-    /// - "intrinsic":  This setting is currently unimplemented,
-    /// but represents a future namespace for UsdRender to provide
-    /// portable baseline RenderVars, such as camera depth, that
-    /// may have varying implementations for each renderer.
-    /// 
-    ///
-    /// | ||
-    /// | -- | -- |
-    /// | Declaration | `uniform token sourceType = "raw"` |
+    /// | Declaration | `token productName = ""` |
     /// | C++ Type | TfToken |
     /// | \ref Usd_Datatypes "Usd Type" | SdfValueTypeNames->Token |
-    /// | \ref SdfVariability "Variability" | SdfVariabilityUniform |
-    /// | \ref UsdRenderTokens "Allowed Values" | raw, primvar, lpe, intrinsic |
     USDRENDER_API
-    UsdAttribute GetSourceTypeAttr() const;
+    UsdAttribute GetProductNameAttr() const;
 
-    /// See GetSourceTypeAttr(), and also 
+    /// See GetProductNameAttr(), and also 
     /// \ref Usd_Create_Or_Get_Property for when to use Get vs Create.
     /// If specified, author \p defaultValue as the attribute's default,
     /// sparsely (when it makes sense to do so) if \p writeSparsely is \c true -
     /// the default for \p writeSparsely is \c false.
     USDRENDER_API
-    UsdAttribute CreateSourceTypeAttr(VtValue const &defaultValue = VtValue(), bool writeSparsely=false) const;
+    UsdAttribute CreateProductNameAttr(VtValue const &defaultValue = VtValue(), bool writeSparsely=false) const;
+
+public:
+    // --------------------------------------------------------------------- //
+    // ORDEREDVARS 
+    // --------------------------------------------------------------------- //
+    /// Specifies the RenderVars that should be consumed and
+    /// combined into the final product.  If ordering is relevant to the
+    /// output driver, then the ordering of targets in this relationship
+    /// provides the order to use.
+    ///
+    USDRENDER_API
+    UsdRelationship GetOrderedVarsRel() const;
+
+    /// See GetOrderedVarsRel(), and also 
+    /// \ref Usd_Create_Or_Get_Property for when to use Get vs Create
+    USDRENDER_API
+    UsdRelationship CreateOrderedVarsRel() const;
 
 public:
     // ===================================================================== //
@@ -244,12 +231,12 @@ public:
     //
     // Just remember to: 
     //  - Close the class declaration with }; 
-    //  - Close the namespace with PXR_NAMESPACE_CLOSE_SCOPE
+    //  - Close the namespace with USDRENDER_NAMESPACE_CLOSE_SCOPE
     //  - Close the include guard with #endif
     // ===================================================================== //
     // --(BEGIN CUSTOM CODE)--
 };
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDRENDER_NAMESPACE_CLOSE_SCOPE
 
 #endif

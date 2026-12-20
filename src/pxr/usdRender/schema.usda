@@ -9,7 +9,7 @@
 over "GLOBAL" (
     customData = {
         string libraryName      = "usdRender"
-        string libraryPath      = "pxr/usd/usdRender"
+        string libraryPath      = "pxr/usdRender"
         dictionary libraryTokens = {
             dictionary renderSettingsPrimPath = {
                 string doc = """Stage-level metadata that encodes the
@@ -346,7 +346,7 @@ class RenderPass "RenderPass" (
     customData = {
          string className = "Pass"
          string extraIncludes = """
-#include "pxr/usd/usd/collectionAPI.h" """
+#include <pxr/usd/collectionAPI.h> """
     }
     prepend apiSchemas = ["CollectionAPI:renderVisibility", "CollectionAPI:cameraVisibility", "CollectionAPI:prune", "CollectionAPI:matte"]
 ) {

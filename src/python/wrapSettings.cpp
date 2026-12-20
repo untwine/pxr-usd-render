@@ -4,22 +4,22 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/usd/usdRender/var.h"
-#include "pxr/usd/usd/schemaBase.h"
+#include <pxr/usdRender/settings.h>
+#include <pxr/usd/schemaBase.h>
 
-#include "pxr/usd/sdf/primSpec.h"
+#include <pxr/sdf/primSpec.h>
 
-#include "pxr/usd/usd/pyConversions.h"
-#include "pxr/base/tf/pyContainerConversions.h"
-#include "pxr/base/tf/pyResultConversions.h"
-#include "pxr/base/tf/pyUtils.h"
-#include "pxr/base/tf/wrapTypeHelpers.h"
+#include <pxr/usd/pyConversions.h>
+#include <pxr/tf/pyContainerConversions.h>
+#include <pxr/tf/pyResultConversions.h>
+#include <pxr/tf/pyUtils.h>
+#include <pxr/tf/wrapTypeHelpers.h>
 
-#include "pxr/external/boost/python.hpp"
+#include <pxr/boost/python.hpp>
 
 #include <string>
 
-PXR_NAMESPACE_USING_DIRECTIVE
+USDRENDER_NAMESPACE_USING_DIRECTIVE
 
 using namespace pxr_boost::python;
 
@@ -33,43 +33,43 @@ WRAP_CUSTOM;
 
         
 static UsdAttribute
-_CreateDataTypeAttr(UsdRenderVar &self,
+_CreateIncludedPurposesAttr(UsdRenderSettings &self,
                                       object defaultVal, bool writeSparsely) {
-    return self.CreateDataTypeAttr(
-        UsdPythonToSdfType(defaultVal, SdfValueTypeNames->Token), writeSparsely);
+    return self.CreateIncludedPurposesAttr(
+        UsdPythonToSdfType(defaultVal, SdfValueTypeNames->TokenArray), writeSparsely);
 }
         
 static UsdAttribute
-_CreateSourceNameAttr(UsdRenderVar &self,
+_CreateMaterialBindingPurposesAttr(UsdRenderSettings &self,
                                       object defaultVal, bool writeSparsely) {
-    return self.CreateSourceNameAttr(
-        UsdPythonToSdfType(defaultVal, SdfValueTypeNames->String), writeSparsely);
+    return self.CreateMaterialBindingPurposesAttr(
+        UsdPythonToSdfType(defaultVal, SdfValueTypeNames->TokenArray), writeSparsely);
 }
         
 static UsdAttribute
-_CreateSourceTypeAttr(UsdRenderVar &self,
+_CreateRenderingColorSpaceAttr(UsdRenderSettings &self,
                                       object defaultVal, bool writeSparsely) {
-    return self.CreateSourceTypeAttr(
+    return self.CreateRenderingColorSpaceAttr(
         UsdPythonToSdfType(defaultVal, SdfValueTypeNames->Token), writeSparsely);
 }
 
 static std::string
-_Repr(const UsdRenderVar &self)
+_Repr(const UsdRenderSettings &self)
 {
     std::string primRepr = TfPyRepr(self.GetPrim());
     return TfStringPrintf(
-        "UsdRender.Var(%s)",
+        "UsdRender.Settings(%s)",
         primRepr.c_str());
 }
 
 } // anonymous namespace
 
-void wrapUsdRenderVar()
+void wrapUsdRenderSettings()
 {
-    typedef UsdRenderVar This;
+    typedef UsdRenderSettings This;
 
-    class_<This, bases<UsdTyped> >
-        cls("Var");
+    class_<This, bases<UsdRenderSettingsBase> >
+        cls("Settings");
 
     cls
         .def(init<UsdPrim>(arg("prim")))
@@ -95,27 +95,32 @@ void wrapUsdRenderVar()
         .def(!self)
 
         
-        .def("GetDataTypeAttr",
-             &This::GetDataTypeAttr)
-        .def("CreateDataTypeAttr",
-             &_CreateDataTypeAttr,
+        .def("GetIncludedPurposesAttr",
+             &This::GetIncludedPurposesAttr)
+        .def("CreateIncludedPurposesAttr",
+             &_CreateIncludedPurposesAttr,
              (arg("defaultValue")=object(),
               arg("writeSparsely")=false))
         
-        .def("GetSourceNameAttr",
-             &This::GetSourceNameAttr)
-        .def("CreateSourceNameAttr",
-             &_CreateSourceNameAttr,
+        .def("GetMaterialBindingPurposesAttr",
+             &This::GetMaterialBindingPurposesAttr)
+        .def("CreateMaterialBindingPurposesAttr",
+             &_CreateMaterialBindingPurposesAttr,
              (arg("defaultValue")=object(),
               arg("writeSparsely")=false))
         
-        .def("GetSourceTypeAttr",
-             &This::GetSourceTypeAttr)
-        .def("CreateSourceTypeAttr",
-             &_CreateSourceTypeAttr,
+        .def("GetRenderingColorSpaceAttr",
+             &This::GetRenderingColorSpaceAttr)
+        .def("CreateRenderingColorSpaceAttr",
+             &_CreateRenderingColorSpaceAttr,
              (arg("defaultValue")=object(),
               arg("writeSparsely")=false))
 
+        
+        .def("GetProductsRel",
+             &This::GetProductsRel)
+        .def("CreateProductsRel",
+             &This::CreateProductsRel)
         .def("__repr__", ::_Repr)
     ;
 
@@ -144,6 +149,11 @@ void wrapUsdRenderVar()
 namespace {
 
 WRAP_CUSTOM {
+    _class
+        .def("GetStageRenderSettings",
+             &UsdRenderSettings::GetStageRenderSettings)
+        .staticmethod("GetStageRenderSettings")
+        ;
 }
 
 }

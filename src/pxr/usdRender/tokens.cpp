@@ -4,9 +4,9 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/usd/usdRender/tokens.h"
+#include <pxr/usdRender/tokens.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDRENDER_NAMESPACE_OPEN_SCOPE
 
 UsdRenderTokensType::UsdRenderTokensType() :
     adjustApertureHeight("adjustApertureHeight", TfToken::Immortal),
@@ -108,4 +108,4 @@ UsdRenderTokensType::UsdRenderTokensType() :
 
 TfStaticData<UsdRenderTokensType> UsdRenderTokens;
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDRENDER_NAMESPACE_CLOSE_SCOPE

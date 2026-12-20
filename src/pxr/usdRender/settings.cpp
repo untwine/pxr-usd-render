@@ -4,14 +4,14 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/usd/usdRender/settings.h"
-#include "pxr/usd/usd/schemaRegistry.h"
-#include "pxr/usd/usd/typed.h"
+#include <pxr/usdRender/settings.h>
+#include <pxr/usd/schemaRegistry.h>
+#include <pxr/usd/typed.h>
 
-#include "pxr/usd/sdf/types.h"
-#include "pxr/usd/sdf/assetPath.h"
+#include <pxr/sdf/types.h>
+#include <pxr/sdf/assetPath.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDRENDER_NAMESPACE_OPEN_SCOPE
 
 // Register the schema with the TfType system.
 TF_REGISTRY_FUNCTION(TfType)
@@ -182,24 +182,24 @@ UsdRenderSettings::GetSchemaAttributeNames(bool includeInherited)
         return localNames;
 }
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDRENDER_NAMESPACE_CLOSE_SCOPE
 
 // ===================================================================== //
 // Feel free to add custom code below this line. It will be preserved by
 // the code generator.
 //
 // Just remember to wrap code in the appropriate delimiters:
-// 'PXR_NAMESPACE_OPEN_SCOPE', 'PXR_NAMESPACE_CLOSE_SCOPE'.
+// 'USDRENDER_NAMESPACE_OPEN_SCOPE', 'USDRENDER_NAMESPACE_CLOSE_SCOPE'.
 // ===================================================================== //
 // --(BEGIN CUSTOM CODE)--
 
-#include "pxr/usd/usdRender/product.h"
-#include "pxr/usd/usdRender/var.h"
-#include "pxr/usd/usdGeom/camera.h"
-#include "pxr/base/gf/camera.h"
-#include "pxr/base/gf/frustum.h"
+#include <pxr/usdRender/product.h>
+#include <pxr/usdRender/var.h>
+#include <pxr/usdGeom/camera.h>
+#include <pxr/gf/camera.h>
+#include <pxr/gf/frustum.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDRENDER_NAMESPACE_OPEN_SCOPE
 
 UsdRenderSettings
 UsdRenderSettings::GetStageRenderSettings(const UsdStageWeakPtr &stage)
@@ -219,4 +219,4 @@ UsdRenderSettings::GetStageRenderSettings(const UsdStageWeakPtr &stage)
     return UsdRenderSettings();
 }
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDRENDER_NAMESPACE_CLOSE_SCOPE

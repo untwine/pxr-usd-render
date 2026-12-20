@@ -4,15 +4,15 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/usd/usdRender/spec.h"
-#include "pxr/usd/usdRender/settings.h"
-#include "pxr/usd/usdRender/product.h"
-#include "pxr/usd/usdRender/var.h"
-#include "pxr/usd/usdGeom/camera.h"
-#include "pxr/usd/usdShade/output.h"
-#include "pxr/usd/usdShade/tokens.h"
+#include <pxr/usdRender/spec.h>
+#include <pxr/usdRender/settings.h>
+#include <pxr/usdRender/product.h>
+#include <pxr/usdRender/var.h>
+#include <pxr/usdGeom/camera.h>
+#include <pxr/usdShade/output.h>
+#include <pxr/usdShade/tokens.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDRENDER_NAMESPACE_OPEN_SCOPE
 
 // Return the outermost namespace of an attribute name.
 static std::string
@@ -303,4 +303,4 @@ UsdRenderComputeNamespacedSettings(
     return dict;
 }
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDRENDER_NAMESPACE_CLOSE_SCOPE

@@ -16,13 +16,13 @@
 // 
 // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
-#include "pxr/pxr.h"
-#include "pxr/usd/usdRender/api.h"
-#include "pxr/base/tf/staticData.h"
-#include "pxr/base/tf/token.h"
+#include <pxr/usdRender/pxr.h>
+#include <pxr/usdRender/api.h>
+#include <pxr/tf/staticData.h>
+#include <pxr/tf/token.h>
 #include <vector>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDRENDER_NAMESPACE_OPEN_SCOPE
 
 
 /// \class UsdRenderTokensType
@@ -239,6 +239,6 @@ struct UsdRenderTokensType {
 /// for use in all public USD API.  \sa UsdRenderTokensType
 extern USDRENDER_API TfStaticData<UsdRenderTokensType> UsdRenderTokens;
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDRENDER_NAMESPACE_CLOSE_SCOPE
 
 #endif
